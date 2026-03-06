@@ -1,50 +1,156 @@
 ---
 layout: base.njk
-title: 제품
+title: KOSHACO - 제품
+description: 코샤코 제품 포트폴리오
 ---
 
-<h1 class="text-4xl font-bold mb-2">제품</h1>
-<p class="text-gray-600 mb-8">KOSHACO의 주요 제품 포트폴리오</p>
+<!-- Hero Section -->
+<section class="py-16 md:py-20 bg-gradient-to-r from-primary to-secondary text-white">
+  <div class="container mx-auto px-4">
+    <h1 class="text-4xl md:text-5xl font-bold mb-4">제품 & 솔루션</h1>
+    <p class="text-lg opacity-90">고품질 제품과 맞춤형 솔루션으로 고객 만족을 실현합니다</p>
+  </div>
+</section>
 
-<div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
-  {% for business in metadata.company.business %}
-    <div class="border rounded-lg overflow-hidden hover:shadow-lg transition">
-      <div class="bg-gradient-to-r from-primary to-secondary h-32 flex items-center justify-center">
-        <span class="text-6xl">{{ business.icon }}</span>
+<!-- Product Categories -->
+<section class="py-16 md:py-24">
+  <div class="container mx-auto px-4">
+    <h2 class="text-3xl md:text-4xl font-bold text-center mb-12">주요 제품 카테고리</h2>
+    
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      {% for business in metadata.company.business %}
+      <div class="bg-white rounded-lg shadow-md hover:shadow-lg transition overflow-hidden">
+        <!-- Icon Area -->
+        <div class="bg-gradient-to-br from-secondary to-blue-600 h-40 flex items-center justify-center">
+          <span class="text-6xl">{{ business.icon }}</span>
+        </div>
+        
+        <!-- Content -->
+        <div class="p-6">
+          <h3 class="text-xl font-bold mb-2 text-primary">{{ business.name }}</h3>
+          <p class="text-sm text-gray-500 font-semibold mb-4">{{ business.nameEn }}</p>
+          <p class="text-gray-600 text-sm leading-relaxed mb-6">{{ business.description }}</p>
+          
+          <h4 class="font-bold text-primary mb-3 text-sm">주요 제품</h4>
+          <ul class="space-y-2">
+            {% for item in business.items %}
+            <li class="flex items-start gap-2 text-gray-600 text-sm">
+              <span class="text-secondary font-bold">•</span>
+              <span>{{ item }}</span>
+            </li>
+            {% endfor %}
+          </ul>
+        </div>
       </div>
-      <div class="p-6">
-        <h3 class="text-xl font-bold mb-2">{{ business.name }}</h3>
-        <p class="text-gray-600 mb-4">{{ business.description }}</p>
-        <h4 class="font-bold text-sm text-gray-700 mb-2">주요 제품:</h4>
-        <ul class="text-sm text-gray-600 space-y-1">
-          {% for item in business.items %}
-            <li>✓ {{ item }}</li>
-          {% endfor %}
-        </ul>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- Custom Solutions Section -->
+<section class="py-16 md:py-24 bg-gray-50">
+  <div class="container mx-auto px-4">
+    <div class="max-w-4xl mx-auto">
+      <h2 class="text-3xl md:text-4xl font-bold text-center mb-8 text-primary">맞춤형 솔루션</h2>
+      
+      <div class="bg-white rounded-lg shadow-md p-8 md:p-12">
+        <p class="text-gray-700 text-lg leading-relaxed mb-8">
+          KOSHACO는 고객의 특정 요구사항을 충족하기 위해 맞춤형 제품 생산과 종합 솔루션을 제공합니다. 
+          우리의 전문 팀은 개념 설계부터 양산까지 모든 과정을 책임집니다.
+        </p>
+        
+        <h3 class="text-xl font-bold text-primary mb-6">제공하는 서비스</h3>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="flex gap-4 pb-6 md:pb-0">
+            <div class="text-3xl">🎨</div>
+            <div>
+              <h4 class="font-bold text-primary mb-2">커스터마이징</h4>
+              <p class="text-gray-600 text-sm">고객 맞춤형 제품 설계 및 개발</p>
+            </div>
+          </div>
+          
+          <div class="flex gap-4 pb-6 md:pb-0">
+            <div class="text-3xl">🏭</div>
+            <div>
+              <h4 class="font-bold text-primary mb-2">OEM/ODM</h4>
+              <p class="text-gray-600 text-sm">원청 제조 및 위탁 개발</p>
+            </div>
+          </div>
+          
+          <div class="flex gap-4 pb-6 md:pb-0">
+            <div class="text-3xl">✅</div>
+            <div>
+              <h4 class="font-bold text-primary mb-2">품질 관리</h4>
+              <p class="text-gray-600 text-sm">엄격한 검증 및 검사 프로세스</p>
+            </div>
+          </div>
+          
+          <div class="flex gap-4 pb-6 md:pb-0">
+            <div class="text-3xl">⚡</div>
+            <div>
+              <h4 class="font-bold text-primary mb-2">빠른 납기</h4>
+              <p class="text-gray-600 text-sm">최단 리드 타임 보장</p>
+            </div>
+          </div>
+          
+          <div class="flex gap-4 pb-6 md:pb-0">
+            <div class="text-3xl">🌐</div>
+            <div>
+              <h4 class="font-bold text-primary mb-2">글로벌 네트워크</h4>
+              <p class="text-gray-600 text-sm">전 세계 공급망 관리</p>
+            </div>
+          </div>
+          
+          <div class="flex gap-4 pb-6 md:pb-0">
+            <div class="text-3xl">💼</div>
+            <div>
+              <h4 class="font-bold text-primary mb-2">기술 지원</h4>
+              <p class="text-gray-600 text-sm">사후 기술 서비스 제공</p>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
-  {% endfor %}
-</div>
+  </div>
+</section>
 
-<div class="bg-blue-50 rounded-lg p-8">
-  <h2 class="text-2xl font-bold mb-4">맞춤형 솔루션</h2>
-  <p class="text-gray-700 mb-4">
-    KOSHACO는 고객의 특정 요구사항을 충족하기 위해 맞춤형 제품过생산과 서비스를 제공합니다.
-  </p>
-  <h3 class="font-bold mb-2">제공하는 서비스:</h3>
-  <ul class="space-y-1 text-gray-600 text-sm">
-    <li>✓ 커스터마이징 (Custom Products)</li>
-    <li>✓ OEM/ODM 서비스</li>
-    <li>✓ 품질 관리 및 검증</li>
-    <li>✓ 빠른 초도 생산 (Fast Lead Time)</li>
-    <li>✓ 전체 공급망 관리</li>
-  </ul>
-</div>
+<!-- Quality Assurance -->
+<section class="py-16 md:py-24">
+  <div class="container mx-auto px-4">
+    <h2 class="text-3xl md:text-4xl font-bold text-center mb-12">품질 보증</h2>
+    
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-3xl mx-auto">
+      <div class="bg-white p-6 rounded-lg border-2 border-secondary text-center">
+        <div class="text-4xl mb-3">🏅</div>
+        <h3 class="font-bold text-primary mb-2">ISO 인증</h3>
+        <p class="text-gray-600 text-sm">국제 품질 표준 준수</p>
+      </div>
+      
+      <div class="bg-white p-6 rounded-lg border-2 border-secondary text-center">
+        <div class="text-4xl mb-3">🔬</div>
+        <h3 class="font-bold text-primary mb-2">엄격한 검증</h3>
+        <p class="text-gray-600 text-sm">모든 제품 검사 및 테스트</p>
+      </div>
+      
+      <div class="bg-white p-6 rounded-lg border-2 border-secondary text-center">
+        <div class="text-4xl mb-3">🛡️</div>
+        <h3 class="font-bold text-primary mb-2">수거 및 책임</h3>
+        <p class="text-gray-600 text-sm">장기 기술 지원 및 보증</p>
+      </div>
+    </div>
+  </div>
+</section>
 
-<div class="mt-8 bg-gray-50 rounded-lg p-6 text-center">
-  <h3 class="font-bold mb-2">제품 문의</h3>
-  <p class="text-gray-700 mb-4">
-    우리 제품에 대한 자세한 정보와 가격 문의는 <a href="/contact/" class="text-secondary font-semibold hover:underline">문의 페이지</a>에서 가능합니다.
-  </p>
-</div>
-
+<!-- CTA Section -->
+<section class="py-16 md:py-20 bg-primary text-white">
+  <div class="container mx-auto px-4 text-center">
+    <h2 class="text-3xl md:text-4xl font-bold mb-4">제품 상담이 필요하신가요?</h2>
+    <p class="text-lg mb-8 opacity-90">
+      우리의 전문가 팀이 최적의 솔루션을 제시해드립니다.
+    </p>
+    <a href="/contact/" class="inline-block btn bg-secondary text-white hover:bg-blue-600">
+      제품 문의하기
+    </a>
+  </div>
+</section>

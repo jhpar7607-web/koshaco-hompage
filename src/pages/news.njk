@@ -1,26 +1,105 @@
 ---
 layout: base.njk
-title: 뉴스
+title: KOSHACO - 뉴스
+description: 코샤코 최신 뉴스 및 소식
 ---
 
-<h1 class="text-4xl font-bold mb-2">뉴스 & 공지</h1>
-<p class="text-gray-600 mb-8">KOSHACO의 최신 소식</p>
+<!-- Hero Section -->
+<section class="py-16 md:py-20 bg-gradient-to-r from-primary to-secondary text-white">
+  <div class="container mx-auto px-4">
+    <h1 class="text-4xl md:text-5xl font-bold mb-4">뉴스 & 공지</h1>
+    <p class="text-lg opacity-90">KOSHACO의 최신 소식과 업데이트</p>
+  </div>
+</section>
 
-<div class="space-y-6">
-  {% for article in metadata.news %}
-    <article class="border rounded-lg p-6 hover:shadow-md transition">
-      <div class="flex justify-between items-start gap-4 mb-3">
-        <time class="text-sm text-gray-500">{{ article.date }}</time>
-        <span class="bg-secondary text-white text-xs px-3 py-1 rounded-full">{{ article.category }}</span>
+<!-- News Grid -->
+<section class="py-16 md:py-24">
+  <div class="container mx-auto px-4">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      {% for article in metadata.news %}
+      <article class="bg-white rounded-lg shadow-md hover:shadow-lg transition transform hover:-translate-y-1 overflow-hidden flex flex-col">
+        <!-- Header -->
+        <div class="bg-gradient-to-r from-gray-50 to-gray-100 p-6">
+          <div class="flex justify-between items-start gap-3 mb-3">
+            <time class="text-sm font-semibold text-secondary flex items-center gap-1">
+              📅 {{ article.date }}
+            </time>
+            <span class="bg-secondary text-white text-xs px-3 py-1 rounded-full font-semibold whitespace-nowrap">
+              {{ article.category }}
+            </span>
+          </div>
+          <h3 class="text-xl font-bold text-primary leading-tight">{{ article.title }}</h3>
+        </div>
+        
+        <!-- Content -->
+        <div class="p-6 flex-grow flex flex-col">
+          <p class="text-gray-600 text-sm leading-relaxed mb-4 flex-grow">{{ article.excerpt }}</p>
+          
+          <a href="#" class="inline-block text-secondary font-semibold hover:text-blue-700 transition">
+            더보기 →
+          </a>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- Newsletter Section -->
+<section class="py-16 md:py-24 bg-gray-50">
+  <div class="container mx-auto px-4">
+    <div class="max-w-2xl mx-auto text-center">
+      <h2 class="text-3xl md:text-4xl font-bold mb-4 text-primary">최신 뉴스 받기</h2>
+      <p class="text-gray-600 text-lg mb-8">
+        코샤코의 최신 소식과 비즈니스 인사이트를 이메일로 받아보세요.
+      </p>
+      
+      <form class="flex flex-col sm:flex-row gap-3">
+        <input 
+          type="email" 
+          placeholder="이메일 주소를 입력하세요" 
+          class="flex-grow px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-secondary transition"
+          required
+        >
+        <button 
+          type="submit" 
+          class="btn bg-secondary text-white whitespace-nowrap hover:bg-blue-600"
+        >
+          구독하기
+        </button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- Archive Section -->
+<section class="py-16 md:py-24">
+  <div class="container mx-auto px-4">
+    <h2 class="text-3xl md:text-4xl font-bold text-center mb-8 text-primary">뉴스 아카이브</h2>
+    
+    <div class="max-w-2xl mx-auto space-y-4">
+      <div class="border-l-4 border-secondary pl-6 py-4">
+        <p class="text-gray-700"><strong class="text-primary">2024년</strong> - 새로운 제품 라인 출시 및 글로벌 확장</p>
       </div>
-      <h3 class="text-xl font-bold mb-2">{{ article.title }}</h3>
-      <p class="text-gray-700 mb-4">{{ article.excerpt }}</p>
-      <a href="#" class="text-secondary font-semibold">더보기 →</a>
-    </article>
-  {% endfor %}
-</div>
+      <div class="border-l-4 border-secondary pl-6 py-4">
+        <p class="text-gray-700"><strong class="text-primary">2023년</strong> - 아시아 지역 사무소 확대 및 파트너십 강화</p>
+      </div>
+      <div class="border-l-4 border-secondary pl-6 py-4">
+        <p class="text-gray-700"><strong class="text-primary">2022년</strong> - ISO 인증 획득 및 품질 시스템 개선</p>
+      </div>
+    </div>
+  </div>
+</section>
 
-<div class="mt-12 bg-gray-50 rounded-lg p-6 text-center">
-  <p class="text-gray-600">더 많은 뉴스는 준비 중입니다.</p>
-</div>
-
+<!-- CTA Section -->
+<section class="py-16 md:py-20 bg-primary text-white">
+  <div class="container mx-auto px-4 text-center">
+    <h2 class="text-3xl md:text-4xl font-bold mb-4">더 자세한 정보가 필요하신가요?</h2>
+    <p class="text-lg mb-8 opacity-90">
+      언제든지 저희에게 문의하세요. 24시간 내에 답변드리겠습니다.
+    </p>
+    <a href="/contact/" class="inline-block btn bg-secondary text-white hover:bg-blue-600">
+      문의하기
+    </a>
+  </div>
+</section>
