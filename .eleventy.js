@@ -3,9 +3,6 @@ module.exports = function(eleventyConfig) {
   eleventyConfig.addPassthroughCopy("src/assets");
   eleventyConfig.addPassthroughCopy("src/styles");
 
-  // URL 변환 (깔끔한 URL)
-  eleventyConfig.addPlugin(require("@11ty/eleventy-plugin-syntaxhighlight"));
-
   // Watch targets
   eleventyConfig.addWatchTarget("src/styles/**/*.css");
 
