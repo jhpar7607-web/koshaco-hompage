@@ -9,6 +9,8 @@ module.exports = {
   company: {
     name: "KOSHACO",
     fullName: "코샤코 주식회사",
+    logo: "/assets/logos/koshaco-logo.png",    // 헤더/푸터용 로고
+    favicon: "/assets/logos/favicon.ico",   // 파비콘 경로
     established: "2010",
     description: "신뢰와 효율성을 바탕으로 글로벌 시장에서 선두적인 역할을 하는 종합 무역회사입니다.",
     

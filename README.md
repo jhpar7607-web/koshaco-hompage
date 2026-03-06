@@ -115,7 +115,15 @@ Nunjucks 템플릿에서 접근:
 {{ metadata.name }}
 ```
 
-## 🚢 배포
+## �️ 이미지 및 로고 자산
+
+- **경로**: `src/assets/` 아래에 저장됩니다.
+  - `src/assets/logos/` : 회사 로고 (`koshaco-logo.png`), 파비콘 (`favicon.ico`) 등
+  - `src/assets/images/` : 페이지별 이미지, 배경 등
+- 이미지는 빌드 시 `_site/assets/...`로 그대로 복사됩니다. 프로젝트 초기에는 플레이스홀더 파일이 포함되어 있으므로 실제 로고/이미지로 교체하세요.
+- `metadata.js`에 로고 및 파비콘 경로를 지정하면 템플릿에서 자동으로 사용됩니다.
+
+## �🚢 배포
 
 GitHub Pages를 통해 자동으로 배포됩니다.
 
