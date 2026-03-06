@@ -1,7 +1,13 @@
 module.exports = function(eleventyConfig) {
-  // CSS 통과
+  // 정적 자산 복사
   eleventyConfig.addPassthroughCopy("src/assets");
-  eleventyConfig.addPassthroughCopy("src/styles/*.css");
+  eleventyConfig.addPassthroughCopy("src/styles");
+
+  // URL 변환 (깔끔한 URL)
+  eleventyConfig.addPlugin(require("@11ty/eleventy-plugin-syntaxhighlight"));
+
+  // Watch targets
+  eleventyConfig.addWatchTarget("src/styles/**/*.css");
 
   return {
     dir: {
@@ -12,5 +18,6 @@ module.exports = function(eleventyConfig) {
     },
     htmlTemplateEngine: "njk",
     markdownTemplateEngine: "njk",
+    passthroughFileCopy: true,
   };
 };
