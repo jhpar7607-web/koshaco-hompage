@@ -1,57 +1,97 @@
 ---
 layout: base.njk
-title: 홈
-description: KOSHACO - 글로벌 비철금속, 섬유, 무역 전문 회사
+title: KOSHACO - 홈
+description: 글로벌 무역 및 제조 기업 코샤코
 ---
 
 <!-- Hero Section -->
-<section class="bg-gradient-to-r from-primary to-secondary text-white py-16 rounded-lg mb-16">
-  <div class="max-w-2xl">
-    <h1 class="text-4xl md:text-5xl font-bold mb-4">{{ metadata.company.name }}</h1>
-    <p class="text-xl mb-6">{{ metadata.company.description }}</p>
-    <a href="/about/" class="inline-block bg-white text-primary px-6 py-3 rounded font-semibold hover:bg-gray-100 transition">회사소개 보기</a>
+<section class="py-20 md:py-32 bg-gradient-to-r from-primary to-secondary text-white">
+  <div class="container mx-auto px-4 text-center">
+    <h1 class="text-4xl md:text-5xl font-bold mb-6">{{ metadata.company.name }}</h1>
+    <p class="text-lg md:text-xl mb-8 max-w-2xl mx-auto">{{ metadata.company.description }}</p>
+    <div class="flex flex-col sm:flex-row justify-center gap-4">
+      <a href="/business/" class="btn bg-white text-primary hover:bg-gray-100">사업 분야 보기</a>
+      <a href="/contact/" class="btn btn-outline border-white text-white hover:bg-white hover:text-primary">문의하기</a>
+    </div>
   </div>
 </section>
 
 <!-- Core Values Section -->
-<section class="mb-16">
-  <h2 class="text-3xl font-bold mb-8">핵심가치</h2>
-  <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-    {% for value in metadata.company.values %}
-      <div class="border rounded-lg p-6 shadow-sm hover:shadow-md transition">
-        <div class="text-3xl mb-3">{{ value.icon }}</div>
-        <h3 class="text-xl font-bold text-secondary mb-2">{{ value.title }}</h3>
+<section class="py-16 md:py-24 bg-gray-50">
+  <div class="container mx-auto px-4">
+    <h2 class="text-3xl md:text-4xl font-bold text-center mb-4">핵심 가치</h2>
+    <p class="text-center text-gray-600 mb-12 max-w-2xl mx-auto">
+      우리는 고객의 신뢰 위에 사업을 구축하고, 효율성을 추구하며, 글로벌 시장에서 경쟁력을 갖추고 있습니다.
+    </p>
+    
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      {% for value in metadata.company.values %}
+      <div class="bg-white p-8 rounded-lg shadow-md hover:shadow-lg transition">
+        <div class="text-4xl mb-4">{{ value.icon }}</div>
+        <h3 class="text-xl font-bold mb-2 text-primary">{{ value.title }}</h3>
         <p class="text-gray-600">{{ value.description }}</p>
       </div>
-    {% endfor %}
+      {% endfor %}
+    </div>
   </div>
 </section>
 
-<!-- Business Overview -->
-<section class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
-  {% for business in metadata.company.business %}
-    <div class="border rounded-lg p-6 shadow-sm hover:shadow-md transition">
-      <div class="text-3xl mb-3">{{ business.icon }}</div>
-      <h2 class="text-2xl font-bold text-secondary mb-2">{{ business.name }}</h2>
-      <p class="text-gray-600 mb-4">{{ business.description }}</p>
-      <a href="/business/#{{ business.id }}" class="text-secondary font-semibold">자세히 보기 →</a>
+<!-- Business Overview Section -->
+<section class="py-16 md:py-24 bg-white">
+  <div class="container mx-auto px-4">
+    <h2 class="text-3xl md:text-4xl font-bold text-center mb-4">사업 분야</h2>
+    <p class="text-center text-gray-600 mb-12 max-w-2xl mx-auto">
+      다양한 산업 분야에서 최고의 품질과 서비스로 고객 만족을 실현하고 있습니다.
+    </p>
+    
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      {% for business in metadata.company.business %}
+      <div class="bg-white border-l-4 border-blue-500 p-6 rounded-lg shadow-md hover:shadow-lg transition transform hover:-translate-y-1">
+        <div class="text-3xl mb-3">{{ business.icon }}</div>
+        <h3 class="text-xl font-bold mb-2 text-primary">{{ business.name }}</h3>
+        <p class="text-sm text-gray-500 mb-3">{{ business.nameEn }}</p>
+        <p class="text-gray-600 text-sm mb-4">{{ business.description }}</p>
+        <a href="/business/#{{ business.id }}" class="inline-block text-secondary font-semibold hover:text-blue-700">
+          자세히 보기 →
+        </a>
+      </div>
+      {% endfor %}
     </div>
-  {% endfor %}
+  </div>
 </section>
 
-<hr class="my-12">
-
-<!-- Network Section -->
-<section class="mb-16">
-  <h2 class="text-3xl font-bold mb-6">글로벌 네트워크</h2>
-  <p class="text-gray-600 mb-4">{{ metadata.company.contact.address.main | replace('\n', ' ') }} 등 전 세계에서 활동합니다.</p>
-  <a href="/network/" class="text-secondary font-semibold">네트워크 정보 →</a>
+<!-- Global Presence Section -->
+<section class="py-16 md:py-24 bg-gray-50">
+  <div class="container mx-auto px-4">
+    <h2 class="text-3xl md:text-4xl font-bold text-center mb-4">글로벌 네트워크</h2>
+    <p class="text-center text-gray-600 mb-12 max-w-2xl mx-auto">
+      4대륙 15개국 이상에서 활동하며 글로벌 고객 네트워크를 구축하고 있습니다.
+    </p>
+    
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-2xl mx-auto">
+      {% for region in metadata.network.regions %}
+      <div class="bg-white p-6 rounded-lg border border-gray-200 hover:border-secondary transition">
+        <h3 class="text-lg font-bold text-primary mb-3">{{ region.name }}</h3>
+        <ul class="text-gray-600 text-sm space-y-2">
+          {% for country in region.countries %}
+          <li>✓ {{ country }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
 </section>
 
 <!-- CTA Section -->
-<section class="bg-blue-50 rounded-lg p-8 text-center">
-  <h2 class="text-2xl font-bold mb-4">문의하기</h2>
-  <p class="text-gray-700 mb-6">KOSHACO와 함께 성장할 기회를 놓치지 마세요.</p>
-  <a href="/contact/" class="inline-block bg-secondary text-white px-6 py-3 rounded font-semibold hover:bg-blue-600 transition">지금 연락주세요</a>
+<section class="py-16 md:py-20 bg-primary text-white">
+  <div class="container mx-auto px-4 text-center">
+    <h2 class="text-3xl md:text-4xl font-bold mb-4">파트너십을 제안합니다</h2>
+    <p class="text-lg mb-8 max-w-2xl mx-auto opacity-90">
+      신뢰할 수 있는 비즈니스 파트너로서 여러분의 성공을 함께 이루겠습니다.
+    </p>
+    <a href="/contact/" class="inline-block btn bg-secondary text-white hover:bg-blue-600">
+      지금 문의하기
+    </a>
+  </div>
 </section>
-
