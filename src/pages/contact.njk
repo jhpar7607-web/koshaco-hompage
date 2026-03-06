@@ -1,0 +1,138 @@
+---
+layout: base.njk
+title: 문의
+---
+
+<h1 class="text-4xl font-bold mb-2">문의</h1>
+<p class="text-gray-600 mb-8">언제든지 연락주세요</p>
+
+<div class="grid grid-cols-1 md:grid-cols-2 gap-12 mb-12">
+  <!-- Contact Information -->
+  <div>
+    <h2 class="text-2xl font-bold mb-6">연락처</h2>
+    
+    <div class="space-y-6">
+      <div>
+        <h3 class="font-bold text-lg text-secondary mb-2">본사</h3>
+        <p class="text-gray-700 mb-2">
+          서울특별시 강남구<br>
+          KOSHACO Building
+        </p>
+        <p class="text-gray-600 text-sm">
+          Tel: +82-2-XXXX-XXXX<br>
+          Fax: +82-2-XXXX-XXXX
+        </p>
+      </div>
+
+      <div>
+        <h3 class="font-bold text-lg text-secondary mb-2">이메일</h3>
+        <p>
+          <a href="mailto:info@koshaco.com" class="text-secondary hover:underline">
+            info@koshaco.com
+          </a>
+        </p>
+        <p class="text-gray-600 text-sm mt-2">
+          영업: sales@koshaco.com<br>
+          기술: tech@koshaco.com
+        </p>
+      </div>
+
+      <div>
+        <h3 class="font-bold text-lg text-secondary mb-2">영업시간</h3>
+        <p class="text-gray-700">
+          평일: 09:00 ~ 18:00<br>
+          토요일: 09:00 ~ 13:00<br>
+          일요일, 공휴일: 휴무
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Contact Form -->
+  <div>
+    <h2 class="text-2xl font-bold mb-6">문의 양식</h2>
+    
+    <form class="space-y-4">
+      <div>
+        <label for="name" class="block font-semibold mb-2">이름 *</label>
+        <input 
+          type="text" 
+          id="name" 
+          name="name" 
+          required 
+          class="w-full border rounded px-4 py-2 focus:outline-none focus:ring-2 focus:ring-secondary"
+          placeholder="성명을 입력하세요"
+        >
+      </div>
+
+      <div>
+        <label for="email" class="block font-semibold mb-2">이메일 *</label>
+        <input 
+          type="email" 
+          id="email" 
+          name="email" 
+          required 
+          class="w-full border rounded px-4 py-2 focus:outline-none focus:ring-2 focus:ring-secondary"
+          placeholder="example@company.com"
+        >
+      </div>
+
+      <div>
+        <label for="company" class="block font-semibold mb-2">회사명</label>
+        <input 
+          type="text" 
+          id="company" 
+          name="company" 
+          class="w-full border rounded px-4 py-2 focus:outline-none focus:ring-2 focus:ring-secondary"
+          placeholder="회사명을 입력하세요"
+        >
+      </div>
+
+      <div>
+        <label for="phone" class="block font-semibold mb-2">연락처</label>
+        <input 
+          type="tel" 
+          id="phone" 
+          name="phone" 
+          class="w-full border rounded px-4 py-2 focus:outline-none focus:ring-2 focus:ring-secondary"
+          placeholder="+82-XX-XXXX-XXXX"
+        >
+      </div>
+
+      <div>
+        <label for="subject" class="block font-semibold mb-2">제목 *</label>
+        <input 
+          type="text" 
+          id="subject" 
+          name="subject" 
+          required 
+          class="w-full border rounded px-4 py-2 focus:outline-none focus:ring-2 focus:ring-secondary"
+          placeholder="문의 제목을 입력하세요"
+        >
+      </div>
+
+      <div>
+        <label for="message" class="block font-semibold mb-2">메시지 *</label>
+        <textarea 
+          id="message" 
+          name="message" 
+          required 
+          rows="5" 
+          class="w-full border rounded px-4 py-2 focus:outline-none focus:ring-2 focus:ring-secondary"
+          placeholder="문의 내용을 입력하세요"
+        ></textarea>
+      </div>
+
+      <button 
+        type="submit" 
+        class="w-full bg-secondary text-white font-bold py-2 rounded hover:bg-blue-600 transition"
+      >
+        발송하기
+      </button>
+    </form>
+    
+    <p class="text-xs text-gray-500 mt-4">
+      * 필수 항목입니다. 24시간 이내에 회신하겠습니다.
+    </p>
+  </div>
+</div>

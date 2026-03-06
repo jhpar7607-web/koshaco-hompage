@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ title | default("KOSHACO") }} | 코샤코</title>
+  <meta name="description" content="{{ description | default("KOSHACO - 글로벌 무역회사") }}">
+  <link rel="stylesheet" href="/styles/tailwind.css">
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body class="antialiased bg-white text-gray-900">
+  <!-- Header -->
+  <header class="sticky top-0 z-50 bg-white shadow-md">
+    <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+      <a href="/" class="text-2xl font-bold text-primary">KOSHACO</a>
+      <nav class="hidden md:flex space-x-6">
+        <a href="/about/" class="text-gray-700 hover:text-secondary transition">회사소개</a>
+        <a href="/business/" class="text-gray-700 hover:text-secondary transition">사업분야</a>
+        <a href="/network/" class="text-gray-700 hover:text-secondary transition">글로벌 네트워크</a>
+        <a href="/news/" class="text-gray-700 hover:text-secondary transition">뉴스</a>
+        <a href="/products/" class="text-gray-700 hover:text-secondary transition">제품</a>
+        <a href="/contact/" class="text-gray-700 hover:text-secondary transition">문의</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="container mx-auto px-4 py-8 md:py-16">
+    {{ content | safe }}
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-primary text-white mt-16 py-8">
+    <div class="container mx-auto px-4">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
+        <div>
+          <h3 class="font-bold mb-4">회사정보</h3>
+          <ul class="space-y-2 text-sm">
+            <li><a href="/about/">회사소개</a></li>
+            <li><a href="mailto:info@koshaco.com">info@koshaco.com</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="font-bold mb-4">사업분야</h3>
+          <ul class="space-y-2 text-sm">
+            <li><a href="/business/#non-ferrous">비철금속</a></li>
+            <li><a href="/business/#textile">섬유</a></li>
+            <li><a href="/business/#trade">무역</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="font-bold mb-4">글로벌</h3>
+          <ul class="space-y-2 text-sm">
+            <li><a href="/network/">네트워크</a></li>
+            <li><a href="/products/">제품</a></li>
+          </ul>
+        </div>
+      </div>
+      <hr class="border-gray-700 mb-4">
+      <p class="text-center text-sm">&copy; 2026 KOSHACO. All rights reserved.</p>
+    </div>
+  </footer>
+</body>
+</html>

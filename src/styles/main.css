@@ -1,0 +1,26 @@
+/* Custom Styles for KOSHACO */
+
+:root {
+  --primary: #1f2937;
+  --secondary: #3b82f6;
+}
+
+/* Smooth transitions */
+a {
+  transition: color 0.3s ease;
+}
+
+/* Container max width */
+.container {
+  max-width: 1200px;
+}
+
+/* Responsive typography */
+h1 {
+  @apply leading-tight;
+}
+
+/* Utility classes */
+.gradient-primary {
+  background: linear-gradient(to right, var(--primary), var(--secondary));
+}
