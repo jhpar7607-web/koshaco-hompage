@@ -3,36 +3,70 @@ layout: base.njk
 title: 회사소개
 ---
 
-<h1 class="text-4xl font-bold mb-2">회사소개</h1>
-<p class="text-gray-600 mb-8">KOSHACO의 역사와 비전</p>
+<h1 class="text-4xl font-bold mb-2">{{ metadata.company.fullName }}</h1>
+<p class="text-gray-600 mb-8">{{ metadata.company.description }}</p>
 
-<div class="prose prose-lg max-w-none">
-  <h2 class="text-2xl font-bold mt-8 mb-4">회사 개요</h2>
-  <p class="text-gray-700 mb-4">
-    KOSHACO는 글로벌 비철금속, 섬유, 무역 사업을 영위하는 종합 무역회사입니다.
-    신뢰와 효율성을 바탕으로 국제 시장에서 선두적인 역할을 하고 있습니다.
-  </p>
+<div class="prose prose-lg max-w-none space-y-8">
+  <section>
+    <h2 class="text-2xl font-bold mt-8 mb-4">회사 개요</h2>
+    <div class="bg-blue-50 rounded-lg p-6 mb-4">
+      <ul class="space-y-2">
+        <li><strong>회사명:</strong> {{ metadata.company.fullName }}</li>
+        <li><strong>영문명:</strong> {{ metadata.company.name }}</li>
+        <li><strong>설립년도:</strong> {{ metadata.company.established }}</li>
+        <li><strong>주소:</strong> {{ metadata.company.contact.address.main | replace('\n', ', ') }}</li>
+      </ul>
+    </div>
+  </section>
 
-  <h2 class="text-2xl font-bold mt-8 mb-4">주요 사업분야</h2>
-  <ul class="list-disc list-inside space-y-2 text-gray-700">
-    <li>비철금속 제품 수출입</li>
-    <li>섬유 및 의류 소재 공급</li>
-    <li>국제 무역 및 물류</li>
-  </ul>
+  <section>
+    <h2 class="text-2xl font-bold mb-4">핵심가치</h2>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6">
+      {% for value in metadata.company.values %}
+        <div class="bg-blue-50 p-4 rounded border-l-4 border-secondary">
+          <div class="text-2xl mb-2">{{ value.icon }}</div>
+          <h3 class="font-bold text-secondary mb-2">{{ value.title }}</h3>
+          <p class="text-sm text-gray-600">{{ value.description }}</p>
+        </div>
+      {% endfor %}
+    </div>
+  </section>
 
-  <h2 class="text-2xl font-bold mt-8 mb-4">핵심가치</h2>
-  <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6">
-    <div class="bg-blue-50 p-4 rounded">
-      <h3 class="font-bold text-secondary">신뢰</h3>
-      <p class="text-sm text-gray-600 mt-2">투명한 거래와 약속이행</p>
+  <section>
+    <h2 class="text-2xl font-bold mb-4">주요 사업분야</h2>
+    <ul class="list-disc list-inside space-y-2 text-gray-700">
+      {% for business in metadata.company.business %}
+        <li>{{ business.name }} - {{ business.description }}</li>
+      {% endfor %}
+    </ul>
+  </section>
+
+  <section>
+    <h2 class="text-2xl font-bold mb-4">연락처</h2>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div>
+        <h3 class="font-bold text-secondary mb-2">전화</h3>
+        <p class="text-gray-700">{{ metadata.company.contact.phone.main }}</p>
+      </div>
+      <div>
+        <h3 class="font-bold text-secondary mb-2">팩스</h3>
+        <p class="text-gray-700">{{ metadata.company.contact.phone.fax }}</p>
+      </div>
+      <div>
+        <h3 class="font-bold text-secondary mb-2">이메일</h3>
+        <p class="text-gray-700">
+          <a href="mailto:{{ metadata.company.contact.email }}" class="text-secondary hover:underline">{{ metadata.company.contact.email }}</a>
+        </p>
+      </div>
+      <div>
+        <h3 class="font-bold text-secondary mb-2">영업시간</h3>
+        <p class="text-gray-700 text-sm">
+          평일: {{ metadata.company.contact.businessHours.weekday }}<br>
+          토요일: {{ metadata.company.contact.businessHours.saturday }}<br>
+          <span class="text-red-600">{{ metadata.company.contact.businessHours.closed }}</span>
+        </p>
+      </div>
     </div>
-    <div class="bg-blue-50 p-4 rounded">
-      <h3 class="font-bold text-secondary">효율성</h3>
-      <p class="text-sm text-gray-600 mt-2">최적화된 프로세스와 빠른 대응</p>
-    </div>
-    <div class="bg-blue-50 p-4 rounded">
-      <h3 class="font-bold text-secondary">글로벌</h3>
-      <p class="text-sm text-gray-600 mt-2">국제적 네트워크와 파트너십</p>
-    </div>
-  </div>
+  </section>
 </div>
+
