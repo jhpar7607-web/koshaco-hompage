@@ -4,13 +4,19 @@
   "description": "KOSHACO Official Website",
   "private": true,
   "scripts": {
-    "dev": "eleventy --serve",
-    "build": "eleventy",
-    "clean": "rimraf _site"
+    "dev": "npm-run-all --parallel css:watch eleventy:serve",
+    "build": "npm run css:build && eleventy",
+    "clean": "rimraf _site",
+    "css:build": "tailwindcss -i src/styles/tailwind.css -o _site/styles/tailwind.css --minify",
+    "css:watch": "tailwindcss -i src/styles/tailwind.css -o _site/styles/tailwind.css --watch",
+    "eleventy:serve": "eleventy --serve"
   },
   "devDependencies": {
     "@11ty/eleventy": "^2.0.0",
     "autoprefixer": "^10.4.0",
+    "cssnano": "^6.1.2",
+    "html-minifier-terser": "^7.2.0",
+    "npm-run-all": "^4.1.5",
     "postcss": "^8.4.0",
     "postcss-cli": "^10.0.0",
     "rimraf": "^5.0.0",

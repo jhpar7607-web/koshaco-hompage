@@ -37,15 +37,17 @@ koshaco-homepage/
 # 의존성 설치
 npm install
 
-# 개발 서버 시작 (localhost:8080)
+# 개발 서버 & CSS 감시 시작 (localhost:8080)
 npm run dev
 
-# 프로덕션 빌드
+# 프로덕션 빌드 (CSS minify 포함)
 npm run build
 
 # 빌드 결과 정리
 npm run clean
 ```
+
+CSS는 PostCSS와 Tailwind를 사용하며, `src/styles/tailwind.css`를 처리하여 `_site/styles/tailwind.css`로 출력합니다. 개발 시 `npm run dev`가 자동으로 컴파일합니다.
 
 ## 📄 페이지 목록
 
@@ -122,7 +124,11 @@ Nunjucks 템플릿에서 접근:
   - `src/assets/images/` : 페이지별 이미지, 배경 등
 - 이미지는 빌드 시 `_site/assets/...`로 그대로 복사됩니다. 프로젝트 초기에는 플레이스홀더 파일이 포함되어 있으므로 실제 로고/이미지로 교체하세요.
 - `metadata.js`에 로고 및 파비콘 경로를 지정하면 템플릿에서 자동으로 사용됩니다.
+## 🚀 성능 최적화
 
+- **CSS**: Tailwind CSS를 빌드할 때 `--minify` 옵션을 사용해 불필요한 유틸리티를 제거하고 압축합니다.
+- **사이트맵/로봇**: `sitemap.xml` 및 `robots.txt`가 자동 생성되어 검색 엔진 최적화에 도움을 줍니다.
+- **HTML**: 현재 직접적인 HTML 압축은 활성화되어 있지 않지만, 추가 도구나 빌드 스텝으로 확장 가능합니다.
 ## �🚢 배포
 
 GitHub Pages를 통해 자동으로 배포됩니다.
