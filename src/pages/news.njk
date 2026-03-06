@@ -22,9 +22,9 @@ description: 코샤코 최신 뉴스 및 소식
         <div class="bg-gradient-to-r from-gray-50 to-gray-100 p-6">
           <div class="flex justify-between items-start gap-3 mb-3">
             <time class="text-sm font-semibold text-secondary flex items-center gap-1">
-              📅 {{ article.date }}
+              <span aria-hidden="true">📅</span> {{ article.date }}
             </time>
-            <span class="bg-secondary text-white text-xs px-3 py-1 rounded-full font-semibold whitespace-nowrap">
+            <span class="bg-secondary text-white text-xs px-3 py-1 rounded-full font-semibold whitespace-nowrap" aria-hidden="true">
               {{ article.category }}
             </span>
           </div>

@@ -27,7 +27,7 @@ description: 글로벌 무역 및 제조 기업 코샤코
     <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
       {% for value in metadata.company.values %}
       <div class="bg-white p-8 rounded-lg shadow-md hover:shadow-lg transition">
-        <div class="text-4xl mb-4">{{ value.icon }}</div>
+        <div class="text-4xl mb-4" aria-hidden="true">{{ value.icon }}</div>
         <h3 class="text-xl font-bold mb-2 text-primary">{{ value.title }}</h3>
         <p class="text-gray-600">{{ value.description }}</p>
       </div>
@@ -47,7 +47,7 @@ description: 글로벌 무역 및 제조 기업 코샤코
     <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
       {% for business in metadata.company.business %}
       <div class="bg-white border-l-4 border-blue-500 p-6 rounded-lg shadow-md hover:shadow-lg transition transform hover:-translate-y-1">
-        <div class="text-3xl mb-3">{{ business.icon }}</div>
+        <div class="text-3xl mb-3" aria-hidden="true">{{ business.icon }}</div>
         <h3 class="text-xl font-bold mb-2 text-primary">{{ business.name }}</h3>
         <p class="text-sm text-gray-500 mb-3">{{ business.nameEn }}</p>
         <p class="text-gray-600 text-sm mb-4">{{ business.description }}</p>
